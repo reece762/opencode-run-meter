@@ -263,9 +263,10 @@ module.exports = { renderHistory, RANGES, TREND_LIMIT /* 60 */, RECENT_LIMIT /* 
 
 `renderHistory(view, deps) -> UiNode`
 
-- `deps`: `{ samples, now: number, t, format: { rate, duration, cost }, state: { range: "24h"|"7d"|"all",
-  model: "" }, onState: (patch) => void, summarizeModels, recentSamples, sampleRate, sharedDomain }`
-  (the data helpers come from `history.js`, injected by `init.js`; the panel never requires them itself)
+- `deps`: `{ samples, now: number, t, format: { rate, duration, cost }, time: { short(ms, now), full(ms) },
+  state: { range: "24h"|"7d"|"all", model: "" }, onState: (patch) => void, summarizeModels, recentSamples,
+  sampleRate, sharedDomain }` (the data helpers come from `history.js`, injected by `init.js`; the panel
+  never requires them itself)
 - `RANGES = [{ id: "24h", label: "history.range.24h", window: 86400000 }, { id: "7d", ... 604800000 },
   { id: "all", ... undefined }]`
 - Filtering: `timestamp >= now - window` (all ranges keep everything), plus the model key when `state.model`

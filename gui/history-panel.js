@@ -81,12 +81,8 @@ function clampPercent(value) {
 }
 
 // A compact local clock: 24-hour and a numeric date keep the whole value inside the column.
-function formatTime(timestamp, now) {
-  const date = new Date(timestamp)
-  const time = date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-  if (date.toDateString() === new Date(now).toDateString()) return time
-  return `${date.toLocaleDateString(undefined, { month: "numeric", day: "numeric" })} ${time}`
-}
+// Dates come from the host (deps.time, built on I18n.Date): the plugin's script runtime formats in
+// UTC, so Date.prototype.toLocaleTimeString would show the wrong hour.
 
 function emptyState(t, titleKey, hintKey, key) {
   return ui.col({ key, w: "full", gap: 4, pad: 16 }, [
@@ -405,9 +401,9 @@ function recentSection(props) {
     return ui.row(
       { key: `recent/${rowKey}`, w: "full", gap: 4, align: "center", radius: 4, py: 2, hover: "surface-hover" },
       [
-        ui.text(formatTime(sample.timestamp, now), TIME_CELL, {
+        ui.text(props.time.short(sample.timestamp, props.now), TIME_CELL, {
           key: cellKey("time"),
-          help: new Date(sample.timestamp).toLocaleString(),
+          help: props.time.full(sample.timestamp),
           ...share(0),
         }),
         ui.text(sample.modelID, MODEL_CELL, {
@@ -494,7 +490,7 @@ function renderHistory(view, deps) {
       sampleRate: deps.sampleRate,
     }),
   )
-  content.push(recentSection({ t, format, missing, now, recent, sampleRate: deps.sampleRate }))
+  content.push(recentSection({ t, format, missing, now, recent, sampleRate: deps.sampleRate, time: deps.time }))
 
   return panel(content)
 }

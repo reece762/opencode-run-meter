@@ -29,6 +29,14 @@ module.exports = plugin.defineWindow((ctx) => {
 
   const t = (key, args) => I18n.T(key, args)
   const format = { rate: formatRate, duration: formatDuration, cost: formatCost }
+  // The host formats dates in the app's time zone; the script runtime would use UTC.
+  const time = {
+    short: (ms, now) =>
+      I18n.Date(ms, "monthDayYear") === I18n.Date(now, "monthDayYear")
+        ? I18n.Date(ms, "time")
+        : I18n.Date(ms, "monthDayTime"),
+    full: (ms) => I18n.Date(ms, "monthDayYearTime"),
+  }
 
   let nowMs = Date.now()
   let disposed = false
@@ -227,6 +235,7 @@ module.exports = plugin.defineWindow((ctx) => {
             now: nowMs,
             t,
             format,
+            time,
             state: panelState,
             onState: (patch) => {
               panelState = { ...panelState, ...patch }
