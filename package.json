@@ -1,0 +1,39 @@
+{
+  "name": "opencode-run-meter",
+  "version": "0.1.0",
+  "description": "Live turn throughput, time to first token and cost in the OpenCode Desktop session header, with run history",
+  "type": "module",
+  "license": "MIT",
+  "author": "reece762",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reece762/opencode-run-meter.git"
+  },
+  "homepage": "https://github.com/reece762/opencode-run-meter#readme",
+  "bugs": {
+    "url": "https://github.com/reece762/opencode-run-meter/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-gui-plugin",
+    "throughput",
+    "tokens",
+    "latency"
+  ],
+  "exports": {
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": [
+    "gui",
+    "CHANGELOG.md"
+  ],
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    }
+  }
+}

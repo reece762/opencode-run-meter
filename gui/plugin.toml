@@ -1,0 +1,35 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "opencode-run-meter"
+name = "Run Meter"
+version = "0.1.0"
+contract = "1.20"
+description = "Live turn throughput, time to first token and cost in the session header, with run history"
+license = "MIT"
+authors = ["reece762"]
+homepage = "https://github.com/reece762/opencode-run-meter#readme"
+
+[[stores]]
+name = "placement"
+scope = "global"
+
+[[stores]]
+name = "history"
+scope = "global"
+
+[[settings_search]]
+id = "run-meter-header"
+page = "run-meter"
+title = "Session header"
+description = "Show the live rate beside the context indicator."
+
+[[settings_search]]
+id = "run-meter-cost"
+page = "run-meter"
+title = "Show turn cost"
+description = "Show what the turn has cost so far."
+
+[[settings_search]]
+id = "run-meter-clear"
+page = "run-meter"
+title = "Clear run history"
+description = "Delete every recorded turn on this device."
