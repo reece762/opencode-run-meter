@@ -1,11 +1,7 @@
 MIT License
 
 Copyright (c) 2026 reece762
-
-Portions of the turn-meter arithmetic, run-history bookkeeping and
-percentile summaries are derived from @kyan-plugins/run-meter
-(https://github.com/kyan0045/opencode-plugins), Copyright (c) 2025
-Kyan Bosman, also released under the MIT License.
+Copyright (c) 2025 Kyan Bosman
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
